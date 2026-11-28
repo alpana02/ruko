@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Ruko! Scam check for elders</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">Ruko<span>!</span></div>
+    <select id="langSelect" aria-label="Language">
+      <option value="hi">हिन्दी</option>
+      <option value="en">English</option>
+      <option value="or">ଓଡ଼ିଆ</option>
+      <option value="bn">বাংলা</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙ <span data-t="settings"></span></button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <p class="lead" data-t="homeLead"></p>
+      <button id="goLive" class="big-card live">
+        <span class="emoji">📞</span>
+        <span class="card-title" data-t="liveTitle"></span>
+        <span class="card-sub" data-t="liveSub"></span>
+      </button>
+      <button id="goDescribe" class="big-card describe">
+        <span class="emoji">🗣️</span>
+        <span class="card-title" data-t="describeTitle"></span>
+        <span class="card-sub" data-t="describeSub"></span>
+      </button>
+      <p id="speechWarning" class="warning hidden" data-t="noSpeech"></p>
+    </section>
+
+    <!-- LIVE LISTEN -->
+    <section id="screen-live" class="screen">
+      <p class="lead" data-t="liveLead"></p>
+      <div class="meter-wrap">
+        <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+        <div id="meterLabel" class="meter-label">0</div>
+      </div>
+      <div id="liveStatus" class="status" data-t="liveIdle"></div>
+      <ul id="liveFlags" class="chips"></ul>
+      <div id="liveTranscript" class="transcript" aria-live="polite"></div>
+      <div id="liveAlarm" class="alarm hidden">
+        <div class="alarm-title" data-t="alarmTitle"></div>
+        <div id="alarmText" class="alarm-text"></div>
+        <div class="actions">
+          <a id="liveFamily" class="btn family pulse" target="_blank" rel="noopener" data-t="tellFamily"></a>
+          <a class="btn helpline" href="tel:1930" data-t="call1930"></a>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="liveStart" class="btn primary huge" data-t="startListening"></button>
+        <button id="liveStop" class="btn secondary hidden" data-t="stopListening"></button>
+        <button id="liveDemo" class="btn ghost" data-t="demoCall"></button>
+        <button class="btn ghost back" data-t="back"></button>
+      </div>
+      <p class="privacy" data-t="privacyNote"></p>
+    </section>
+
+    <!-- DESCRIBE -->
+    <section id="screen-describe" class="screen">
+      <p class="lead" data-t="describeLead"></p>
+      <button id="micBtn" class="mic" aria-label="Speak">
+        <span class="mic-icon">🎤</span>
+        <span id="micLabel" class="mic-label" data-t="tapToSpeak"></span>
+      </button>
+      <div id="describeTranscript" class="transcript"></div>
+      <div class="actions">
+        <button id="describeCheck" class="btn primary hidden" data-t="checkNow"></button>
+      </div>
+      <details class="samples">
+        <summary data-t="tryExamples"></summary>
+        <div id="sampleList" class="sample-list"></div>
+      </details>
+      <div class="actions"><button class="btn ghost back" data-t="back"></button></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+      <div id="verdictCard" class="verdict">
+        <div id="verdictIcon" class="verdict-icon"></div>
+        <div id="verdictTitle" class="verdict-title"></div>
+        <div id="verdictScore" class="verdict-score"></div>
+      </div>
+      <p id="verdictAdvice" class="advice"></p>
+      <ul id="verdictFlags" class="chips"></ul>
+      <div class="actions">
+        <button id="speakAgain" class="btn ghost" data-t="hearAgain"></button>
+        <a id="resultFamily" class="btn family" target="_blank" rel="noopener" data-t="tellFamily"></a>
+        <a id="resultHelpline" class="btn helpline" href="tel:1930" data-t="call1930"></a>
+        <button id="askAgain" class="btn primary" data-t="askAgain"></button>
+      </div>
+      <p id="engineNote" class="privacy"></p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="screen-settings" class="screen">
+      <h2 data-t="settingsTitle"></h2>
+      <p class="lead" data-t="settingsLead"></p>
+      <label><span data-t="elderName"></span><input id="elderName" type="text" autocomplete="off"></label>
+      <label><span data-t="familyName"></span><input id="familyName" type="text" autocomplete="off"></label>
+      <label><span data-t="familyPhone"></span><input id="familyPhone" type="tel" inputmode="tel" placeholder="9876543210"></label>
+      <div class="actions">
+        <button id="saveSettings" class="btn primary" data-t="save"></button>
+        <button class="btn ghost back" data-t="back"></button>
+      </div>
+      <p id="aiStatus" class="privacy"></p>
+    </section>
+  </main>
+
+  <script src="/js/rules.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/speech.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
